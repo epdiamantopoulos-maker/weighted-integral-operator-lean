@@ -38,8 +38,8 @@ theorem ratio_hat :
       t * Dh1 * (v * Dh Dh0 Dh1 t - Nh u v Dh0 Dh1 t) := by
   simp only [Nh, Dh]; ring
 
-/-- Eq. (22) (`eq:kernel-interp`) at `ζ = u` and `ζ = v` gives `g D̂₁ (v-u)` and `g D̂₀ (v-u)`,
-i.e. `K_u = g D̂₁`, `K_v = g D̂₀` (Eq. (21) (`eq:kernel-equations`)). -/
+/-- Eq. (21) (`eq:kernel-interp`) at `ζ = u` and `ζ = v` gives `g D̂₁ (v-u)` and `g D̂₀ (v-u)`,
+i.e. `K_u = g D̂₁`, `K_v = g D̂₀` (Eq. (20) (`eq:kernel-equations`)). -/
 theorem interp_endpoints :
     g * (Dh1 * (v - u) + Dh0 * (u - u)) = g * Dh1 * (v - u) ∧
       g * (Dh1 * (v - v) + Dh0 * (v - u)) = g * Dh0 * (v - u) := by
@@ -53,10 +53,10 @@ theorem D_N_factor :
 
 end KernelEquations
 
-/-! ## Section 6 (`sec:configurations`): the three cases (Theorem 6.1 (`thm:configurations`)) and the matrices `M̂(t)` (Eq. (20) (`eq:Dhat`))
+/-! ## Section 6 (`sec:configurations`): the three cases (Theorem 6.1 (`thm:configurations`)) and the matrices `M̂(t)` (Eq. (19) (`eq:Dhat`))
 
 For each case, with the endpoints of the case and the bottom row `D̂_t` of
-Eq. (20) (`eq:Dhat`), we check: `D̂_t` interpolates `D̂₀, D̂₁`; and the map `γ_t = N̂_t/D̂_t`
+Eq. (19) (`eq:Dhat`), we check: `D̂_t` interpolates `D̂₀, D̂₁`; and the map `γ_t = N̂_t/D̂_t`
 has the stated normal form, in cross-multiplied form. -/
 
 section Cases
@@ -114,8 +114,8 @@ section Classification
 
 variable (p q g d m0 ζ z α β : K)
 
-/-- Case (I) of Theorem 7.2 (`thm:main-classification`): Eq. (22) (`eq:kernel-interp`) reads `(q-p)K = g[d(ζ-p)(z-q) + (ζ-q)(z-p)]`, which is
-Eq. (23) (`eq:branch1-solution`) with `β = g/(q-p)`, `α = dβ`. -/
+/-- Case (I) of Theorem 7.2 (`thm:main-classification`): Eq. (21) (`eq:kernel-interp`) reads `(q-p)K = g[d(ζ-p)(z-q) + (ζ-q)(z-p)]`, which is
+Eq. (22) (`eq:branch1-solution`) with `β = g/(q-p)`, `α = dβ`. -/
 theorem classI_kernel (h : q - p ≠ 0) :
     let β := g / (q - p); let α := d * β
     (q - p) * (α * (ζ - p) * (z - q) + β * (ζ - q) * (z - p)) =
@@ -158,7 +158,7 @@ theorem classI_zero_between {L : Type*} [Field L] [LinearOrder L] [IsStrictOrder
     · rw [lt_div_iff₀ hs]; nlinarith
     · rw [div_lt_iff₀ hs]; nlinarith
 
-/-- Case (II) of Theorem 7.2 (`thm:main-classification`): the right side of Eq. (22) (`eq:kernel-interp`) is
+/-- Case (II) of Theorem 7.2 (`thm:main-classification`): the right side of Eq. (21) (`eq:kernel-interp`) is
 `g[(p-q)(z-ζ) + d(z-q)(ζ-p)]`; at `z = p` it is `g(d-1)(p-q)(ζ-p)`, and for `d = 1`
 it equals `g(z-p)(ζ-q)`, so `K(ζ,z) = g(ζ-q)`. -/
 theorem classII :
@@ -329,7 +329,7 @@ variable (a r2 z t : K)
 
 /-- Proof of Theorem 9.5 (`thm:canonical-family`): for the kernel `r₂ - ζ` (`A = 0`, `B(ζ) = r₂ - ζ`) with `u ≡ a`,
 `v = id`: `D_t = (1-t)(r₂-z) + t(r₂-a)`, with eigenvalues `D_t(a) = r₂-a`,
-`D_t(r₂) = t(r₂-a)`, and the matrix is `(r₂-a)(E_a + tE_{r₂})` (Eq. (24) (`eq:O-matrix`)). -/
+`D_t(r₂) = t(r₂-a)`, and the matrix is `(r₂-a)(E_a + tE_{r₂})` (Eq. (23) (`eq:O-matrix`)). -/
 theorem O_matrix (h : a - r2 ≠ 0) :
     Dt 0 0 (-1) r2 a z z t = (1 - t) * (r2 - z) + t * (r2 - a) ∧
     Dt 0 0 (-1) r2 a a a t = r2 - a ∧ Dt 0 0 (-1) r2 a r2 r2 t = t * (r2 - a) ∧
@@ -360,7 +360,7 @@ theorem O_classical [CharZero K] :
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [Q, den, Ep] <;> ring
 
 /-- Corollary 9.8 (`cor:specializations`): the differential equations of `𝒞` and `𝒥` follow from
-`(z-a)u' + u = f/(r₂-z)` (Eq. (25) (`eq:general-ode`) of Corollary 9.7 (`cor:general-ode`)), here multiplied by `r₂ - z`. -/
+`(z-a)u' + u = f/(r₂-z)` (Eq. (24) (`eq:general-ode`) of Corollary 9.7 (`cor:general-ode`)), here multiplied by `r₂ - z`. -/
 theorem O_odes (u u' f : K) :
     (((z - 0) * u' + u) * (1 - z) = f → z * (z - 1) * u' + (z - 1) * u = -f) ∧
     (((z - 1) * u' + u) * (-1 - z) = f → (1 + z) * u - (1 - z ^ 2) * u' = -f) := by
@@ -460,7 +460,7 @@ theorem add_smul_mul (A B S : M2 K) (t : K) :
   constructor <;> ext <;> simp <;> ring
 
 /-- Lemma 9.14 (`lem:covariance`), the matrices: `(E'_{a'} + tE'_{r'})S = S(E_a + tE_{r₂})`,
-where `E_a + tE_{r₂}` is the matrix of `Ô_{a,r₂}` in Eq. (24) (`eq:O-matrix`). -/
+where `E_a + tE_{r₂}` is the matrix of `Ô_{a,r₂}` in Eq. (23) (`eq:O-matrix`). -/
 theorem covariance_matrix (S : M2 K) (v w : K × K) (t : K) (hS : det S ≠ 0)
     (hvw : det2 v w ≠ 0) :
     (Eproj (mulVec S v) (mulVec S w) + t • Eproj (mulVec S w) (mulVec S v)) * S =
@@ -549,7 +549,7 @@ theorem covariance_to_inf (S : M2 K) (a r t : K) (hS : det S ≠ 0) (har : a - r
   exact key
 
 /-- **Corollary 9.15** (`cor:covariance-classes`), the representatives: `E_0 + tE_1 = M_𝒞(t)`,
-`E_1 + tE_∞ = M_𝒜(t)` and `-2(E_1 + tE_{-1}) = M_𝒥(t)`; so, by Eq. (24) (`eq:O-matrix`) and
+`E_1 + tE_∞ = M_𝒜(t)` and `-2(E_1 + tE_{-1}) = M_𝒥(t)`; so, by Eq. (23) (`eq:O-matrix`) and
 `Λ_{κN} = κ⁻¹Λ_N`, `Ô_{0,1} = 𝒞`, `Ô_{1,∞} = 𝒜` and `Ô_{1,-1} = -2𝒥`. -/
 theorem classes_representatives [CharZero K] (t : K) :
     Ep (0 : K) 1 + t • Ep 1 0 = M_C t ∧ EpInf (1 : K) + t • EInf 1 = M_A t ∧

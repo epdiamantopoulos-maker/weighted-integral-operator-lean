@@ -129,7 +129,7 @@ theorem classical_X [CharZero K] (t : K) :
   refine ⟨?_, ?_, ?_, ?_⟩ <;> ext <;> simp [M_C, M_J, M_H0, X_C, X_A, X_J, X_H0] <;> ring
 
 /-- The values `Q_X(1)` and `Q_X(-1)`: `(0,-2)`, `(0,-2)`, `(0,0)`, `(0,0)`; so
-condition (27) (`eq:inward`), `Q_X(1) ≥ 0 ≥ Q_X(-1)`, holds in each case. -/
+condition (26) (`eq:inward`), `Q_X(1) ≥ 0 ≥ Q_X(-1)`, holds in each case. -/
 theorem classical_inward [CharZero K] :
     (Q (X_C : M2 K) 1 = 0 ∧ Q (X_C : M2 K) (-1) = -2) ∧
     (Q (X_A : M2 K) 1 = 0 ∧ Q (X_A : M2 K) (-1) = -2) ∧
@@ -197,7 +197,7 @@ theorem exact_S_cases (a r : K) (hr : r ≠ 0) :
 
 /-- Proof of Corollary 10.5 (`cor:exact-norms`): with `g = 1` and `D_t` as the bottom row,
 `det M(t)` is `4t(1-t)(1-b²)` for `𝒫_b` (with the matrix of `Pb_matrix`), `(r₂-a)²t` for
-`𝒪_{a,r₂}` (Eq. (24) (`eq:O-matrix`)) and `λ₁ + (1-λ₁)t` for `ℛ_u` (Theorem 9.10 (`thm:branch3`)). -/
+`𝒪_{a,r₂}` (Eq. (23) (`eq:O-matrix`)) and `λ₁ + (1-λ₁)t` for `ℛ_u` (Theorem 9.10 (`thm:branch3`)). -/
 theorem exact_dets [CharZero K] (b a r p l t : K) (har : a - r ≠ 0) :
     det ((-2 : K) • (((1 - t) * (1 - b)) • Ep (-1) 1 + (t * (1 + b)) • Ep 1 (-1))) =
       4 * t * (1 - t) * (1 - b ^ 2) ∧
@@ -227,7 +227,7 @@ theorem exact_Ru_value [CharZero K] (s : K) (h1 : 1 - s ≠ 0) (h2 : 1 + s ≠ 0
   field_simp; ring
 
 /-- Proof of Corollary 10.5(ii) (`cor:exact-norms`): if `(1-z²)u' = (1-2ε)zu` (true for
-`u_ε = (1-z²)^{ε-1/2}`), then `(1+z)u - (1-z²)u' = (1+2εz)u`; so `-u_ε` satisfies Eq. (26)
+`u_ε = (1-z²)^{ε-1/2}`), then `(1+z)u - (1-z²)u' = (1+2εz)u`; so `-u_ε` satisfies Eq. (25)
 (`eq:J-ode`) with right side `(1+2εz)u_ε`. -/
 theorem exact_J_test (ε z u u' : K) (h : (1 - z ^ 2) * u' = (1 - 2 * ε) * z * u) :
     (1 + z) * u - (1 - z ^ 2) * u' = (1 + 2 * ε * z) * u ∧
@@ -235,7 +235,7 @@ theorem exact_J_test (ε z u u' : K) (h : (1 - z ^ 2) * u' = (1 - 2 * ε) * z * 
   exact ⟨by linear_combination (-1 : K) * h, by linear_combination h⟩
 
 /-- Proof of Corollary 10.5(ii) (`cor:exact-norms`): `h = 1/(1-z)`, with `h' = 1/(1-z)²`, solves
-the homogeneous equation `(1+z)h - (1-z²)h' = 0` of Eq. (26) (`eq:J-ode`). -/
+the homogeneous equation `(1+z)h - (1-z²)h' = 0` of Eq. (25) (`eq:J-ode`). -/
 theorem exact_J_homogeneous (z : K) (hz : 1 - z ≠ 0) :
     (1 + z) * (1 / (1 - z)) - (1 - z ^ 2) * (1 / (1 - z) ^ 2) = 0 := by
   field_simp; ring

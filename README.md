@@ -69,30 +69,29 @@ every push (`.github/workflows/ci.yml`).
 | Lemma 3.1 | proof: the only zero of `K(·, z)` is `γ_∞(z)` | `Ker_zero` |
 | Eq. (11) | `γ_t − u = tK_u(v − u)/D_t` and `v − γ_t = (1−t)K_v(v − u)/D_t` | `gamma_sub_u`, `v_sub_gamma` |
 | Table 1 | the five classical operators: `N_t` and `D_t` are the rows of `M(t)`; the values of `τ` | `table_C`, `table_A`, `table_J`, `table_H0`, `table_H`, `table_tau` |
-| Theorem 4.2 | proof: `Q_{M(t)} = δQ`; Cayley–Hamilton; `e^{rṀ} = ν M(τ + ξ/ν)`; `det M(t)` | `Q_normalized`, `cayley_hamilton`, `exp_as_M`, `det_normalized` |
+| Theorem 4.2 | proof: `Q_{M(t)} = δQ`; Cayley–Hamilton; `e^{rṀ} = ν M(τ + ξ/ν)` | `Q_normalized`, `cayley_hamilton`, `exp_as_M` |
+| Theorem 4.2 | the example after the proof: `γ_t(z) = (3t−1)z/2`, so that `γ_{1/3} ≡ 0` | `example_dilation` |
 | Corollary 4.3 | no matrix `M_ℋ(τ)` is a multiple of `I` | `hilbert_no_identity` |
-| Eq. (17) | the matrix equation in the proof of Proposition 4.4 | `M_ode` |
-| Proposition 4.4 | the example after the proposition | `example_dilation` |
-| Section 4 | the projections `E_p` and `E_q`; products of `λ_pE_p + λ_qE_q` (Eq. (18)) | `Ep_add_Eq`, `Ep_mul_Eq`, `Ep_idem`, `Ep_vectors`, `spectral_mul` |
+| Section 4 | the projections `E_p` and `E_q`; products of `λ_pE_p + λ_qE_q` (Eq. (17)) | `Ep_add_Eq`, `Ep_mul_Eq`, `Ep_idem`, `Ep_vectors`, `spectral_mul` |
 | (N1) | normal form for two fixed points, also with `q = ∞` | `N1`, `N1_infty` |
 | (N2) | normal form for a double fixed point | `N2` |
-| Lemma 4.5 | the eigenvalues of `M(t) = I + δṀ` | `eig_normalized` |
+| Lemma 4.4 | the eigenvalues of `M(t) = I + δṀ` | `eig_normalized` |
 | Theorem 5.1 | the example after the theorem (a nonconstant common factor) | `example_g` |
 
 ### Part II: the operators of semigroup type (Sections 6–9)
 
 | Paper | What is checked | Lean |
 |---|---|---|
-| Theorem 6.1 | the cases (I)–(III) and the functions `m` and `c`; `D̂_t` (Eq. (20)) | `caseI`, `caseII_two`, `caseII_one`, `caseIII`, `m_values` |
-| Lemma 7.1 | the ratio `(γ_t − u)/(v − γ_t)`; Eq. (22) at the endpoints (Eq. (21)); `D_t = g D̂_t` | `ratio_hat`, `interp_endpoints`, `D_N_factor` |
-| Theorem 7.2, case (I) | the kernel (Eq. (23)), `A(ζ)`, `τ`; the zero of `A` lies between `p` and `q` | `classI_kernel`, `classI_A`, `classI_tau`, `classI_zero_between` |
+| Theorem 6.1 | the cases (I)–(III) and the functions `m` and `c`; `D̂_t` (Eq. (19)) | `caseI`, `caseII_two`, `caseII_one`, `caseIII`, `m_values` |
+| Lemma 7.1 | the ratio `(γ_t − u)/(v − γ_t)`; Eq. (21) at the endpoints (Eq. (20)); `D_t = g D̂_t` | `ratio_hat`, `interp_endpoints`, `D_N_factor` |
+| Theorem 7.2, case (I) | the kernel (Eq. (22)), `A(ζ)`, `τ`; the zero of `A` lies between `p` and `q` | `classI_kernel`, `classI_A`, `classI_tau`, `classI_zero_between` |
 | Theorem 7.2, case (II) | `d = 1` and `K = g(ζ − q)`; a single fixed point is impossible | `classII`, `classII_d`, `classII_one` |
 | Theorem 7.2, case (III) | `d = 1` and `K ≡ g` | `classIII` |
 | Theorem 8.1 | proof: `Φ_rΦ_s = Φ_{r+s}`, `det Φ_r = 1`, the weight of `Λ_{Φ_r}`; the matrices `M̂(t)` | `Φ_mul`, `det_Φ`, `den_Φ`, `Mhat_I`, `Mhat_II`, `Mhat_III` |
 | Proposition 9.1 | the kernel of `𝒫_b`, `𝒫_0 = −H₀`, and `τ` | `Pb_kernel` |
 | Theorem 9.2 | proof: `K_u`, `K_v`, the eigenvalues, `M_b(t)`, `E_{±1}`, the change of parameter | `Pb_KuKv`, `Pb_matrix`, `Pb_reparam` |
 | Proposition 9.3 | `𝒫_b` is not a resolvent | `Pb_nonresolvent`, `Pb_coeff` |
-| Theorem 9.5 | Eq. (24) and the generator | `O_matrix`, `O_generator` |
+| Theorem 9.5 | Eq. (23) and the generator | `O_matrix`, `O_generator` |
 | Corollary 9.8 | the generators and the differential equations of `𝒞` and `𝒥` | `O_classical`, `O_odes` |
 | Theorem 9.10 | the maps `γ_t(z) = p + a₁(t)(z − p)`, their matrices and determinants | `Ru_maps` |
 | Proposition 9.11 | `ℛ_u` is a resolvent only if `λ₁ = 0` | `Ru_resolvent`, `Ru_resolvent'`, `Ru_values` |
@@ -109,7 +108,7 @@ every push (`.github/workflows/ci.yml`).
 | Theorem 10.3(ii) | `Q_{X†}(±1) = Q_X(±1)` | `Q_dag_pm1` |
 | Theorem 10.3(iii) | `X† = X` and `X† = −X` | `dag_eq_self_iff`, `dag_eq_neg_iff` |
 | Proposition 10.4 | after the proposition: maps that fix `1` have `tr(NN†) = 2 det N`; `λ(t)` for the five classical operators; `M_𝒞(t)† = M_𝒜(t)` and `M(t)† = M(1−t)` | `fixes_one`, `classical_lambda`, `classical_dag` |
-| Eq. (27) | the matrices `X` of the classical semigroups satisfy the condition | `classical_X`, `classical_inward` |
+| Eq. (26) | the matrices `X` of the classical semigroups satisfy the condition | `classical_X`, `classical_inward` |
 | Corollary 10.5 | proof: the reduction of `−1` to `1`; `SS† = (1 − w₀²)I`; `det M(t)` in (i)–(iii); the eigenfunctions of `ℛ_u` and the value `2/(1 + √λ₁)`; the test functions for `𝒥` | `det_smul`, `R_reflect`, `fixes_neg_one`, `exact_S`, `exact_S_cases`, `exact_dets`, `exact_Ru_eigen`, `exact_Ru_value`, `exact_J_test`, `exact_J_homogeneous` |
 
 ### Numbered results with no Lean counterpart

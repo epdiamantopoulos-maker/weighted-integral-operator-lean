@@ -260,8 +260,8 @@ theorem example_g (h : (2 - z) ≠ 0) :
   rw [mul_one, show (1 - t) * ((2 - z) * (1 - z)) = (2 - z) * ((1 - t) * (1 - z)) by ring,
     show t * (2 - z) = (2 - z) * t by ring, mul_div_mul_left _ _ h]
 
-/-- The example after Proposition 4.4 (`prop:extent`): `K ≡ 1`, `u(z) = -z/2`, `v = id` gives
-`γ_t(z) = (3t-1)z/2`, with `det M(t) = (3t-1)/2`. -/
+/-- The example after the proof of Theorem 4.2 (`thm:reparam`): `K ≡ 1`, `u(z) = -z/2`, `v = id`
+gives `γ_t(z) = (3t-1)z/2`, so that `γ_{1/3} ≡ 0`. -/
 theorem example_dilation [CharZero K] :
     Nt 0 0 0 1 (-z / 2) z z t = (3 * t - 1) * z / 2 ∧ Dt 0 0 0 1 (-z / 2) z z t = 1 := by
   constructor <;> simp only [Nt, Dt, Ker] <;> ring
@@ -286,14 +286,6 @@ theorem cayley_hamilton : X * X = tr X • X + (-det X) • (one : M2 K) := by
 theorem exp_as_M (ν ξ : K) (hν : ν ≠ 0) :
     ν • (one : M2 K) + ξ • X = ν • (one + (ξ / ν) • X) := by
   ext <;> simp <;> field_simp
-
-/-- `det M(t) = 1 + δ tr Ṁ + δ² det Ṁ`. -/
-theorem det_normalized : det (one + δ • X) = 1 + δ * tr X + δ ^ 2 * det X := by
-  simp [det, tr]; ring
-
-/-- **Eq. (17)** (`eq:M-ode`), proof of Proposition 4.4 (`prop:extent`): `(Ṁ + δ det Ṁ · I) M(t) = det M(t) · Ṁ`. -/
-theorem M_ode : (X + (δ * det X) • (one : M2 K)) * (one + δ • X) = det (one + δ • X) • X := by
-  ext <;> simp [det] <;> ring
 
 end Normalized
 
@@ -356,7 +348,7 @@ theorem N2 (N : M2 K) (p z : K) (ha : N.a = N.d + 2 * N.c * p) (hb : N.b = -(N.c
       den N z = (N.c * p + N.d) + N.c * (z - p) := by
   constructor <;> simp only [num, den, ha, hb] <;> ring
 
-/-- Lemma 4.5 (`lem:orbit-structure`), eigenvalues of `M(t) = I + δṀ`: if `(ζ,1)` is an eigenvector of `Ṁ` with
+/-- Lemma 4.4 (`lem:orbit-structure`), eigenvalues of `M(t) = I + δṀ`: if `(ζ,1)` is an eigenvector of `Ṁ` with
 eigenvalue `μ`, it is one of `M(t)` with eigenvalue `1 + δμ`. -/
 theorem eig_normalized (X : M2 K) (δ ζ μ : K) (h1 : num X ζ = μ * ζ) (h2 : den X ζ = μ) :
     num (one + δ • X) ζ = (1 + δ * μ) * ζ ∧ den (one + δ • X) ζ = 1 + δ * μ := by
