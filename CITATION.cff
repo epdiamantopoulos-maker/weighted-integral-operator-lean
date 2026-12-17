@@ -14,8 +14,11 @@ identifiers:
     value: 10.5281/zenodo.25334784
     description: "All versions (concept DOI)"
   - type: doi
+    value: 10.5281/zenodo.25345032
+    description: "Version 1.1.0"
+  - type: doi
     value: 10.5281/zenodo.25334785
-    description: "Version 1.0.0"
+    description: "Version 1.0.0 (earlier version of the article, with the Hardy space part)"
 date-released: "2026-12-17"
 license: Apache-2.0
 repository-code: "https://github.com/epdiamantopoulos-maker/weighted-integral-operator-lean"

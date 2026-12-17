@@ -129,9 +129,11 @@ updates the numbers in the docstrings and regenerates the table above from
 Please cite the article; to cite the code itself, use `CITATION.cff`. Each release is archived
 at Zenodo with its own DOI, and
 [10.5281/zenodo.25334784](https://doi.org/10.5281/zenodo.25334784) always resolves to the latest
-version. Version 1.0.0 ([10.5281/zenodo.25334785](https://doi.org/10.5281/zenodo.25334785))
-accompanied an earlier version of the article, which also contained the results on the Hardy
-space `H²` (Part III, `Semigroup/PartIII.lean`).
+version. Version 1.1.0, which accompanies the article, is
+[10.5281/zenodo.25345032](https://doi.org/10.5281/zenodo.25345032). Version 1.0.0
+([10.5281/zenodo.25334785](https://doi.org/10.5281/zenodo.25334785)) accompanied an earlier
+version of the article, which also contained the results on the Hardy space `H²` (Part III,
+`Semigroup/PartIII.lean`).
 
 Copyright 2026 Epameinondas A. Diamantopoulos. Released under the Apache License 2.0 (see
 `LICENSE`), the license of Lean and Mathlib.
