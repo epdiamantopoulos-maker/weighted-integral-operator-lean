@@ -47,9 +47,6 @@ def sig : M2 K := ⟨0, 1, 1, 0⟩
 def det (A : M2 K) : K := A.a * A.d - A.b * A.c
 def tr (A : M2 K) : K := A.a + A.d
 
-/-- `N† = Π Nᵀ Π = [[a, -c], [-b, d]]`. -/
-def dag (A : M2 K) : M2 K := ⟨A.a, -A.c, -A.b, A.d⟩
-
 @[simp] lemma mul_a (A B : M2 K) : (A * B).a = A.a * B.a + A.b * B.c := rfl
 @[simp] lemma mul_b (A B : M2 K) : (A * B).b = A.a * B.b + A.b * B.d := rfl
 @[simp] lemma mul_c (A B : M2 K) : (A * B).c = A.c * B.a + A.d * B.c := rfl
@@ -70,10 +67,6 @@ def dag (A : M2 K) : M2 K := ⟨A.a, -A.c, -A.b, A.d⟩
 @[simp] lemma sig_b : (sig : M2 K).b = 1 := rfl
 @[simp] lemma sig_c : (sig : M2 K).c = 1 := rfl
 @[simp] lemma sig_d : (sig : M2 K).d = 0 := rfl
-@[simp] lemma dag_a (A : M2 K) : (dag A).a = A.a := rfl
-@[simp] lemma dag_b (A : M2 K) : (dag A).b = -A.c := rfl
-@[simp] lemma dag_c (A : M2 K) : (dag A).c = -A.b := rfl
-@[simp] lemma dag_d (A : M2 K) : (dag A).d = A.d := rfl
 
 end M2
 

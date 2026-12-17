@@ -43,13 +43,3 @@ thm:branch3 |  | the maps `γ_t(z) = p + a₁(t)(z − p)`, their matrices and d
 prop:branch3-factorization |  | `ℛ_u` is a resolvent only if `λ₁ = 0` | Ru_resolvent, Ru_resolvent', Ru_values
 lem:covariance |  | proof: `E′_{a′} S = S E_a` and `E′_{r′} S = S E_{r₂}`, for finite points and for `∞`; the operator identity | Eproj_eq, Eproj_smul, det2_mulVec, Eproj_conj, add_smul_mul, covariance_matrix, covariance_Lambda, mulVec_vec, mob_sub, covariance_finite, covariance_to_inf
 cor:covariance-classes |  | `Ô_{0,1} = 𝒞`, `Ô_{1,∞} = 𝒜`, `Ô_{1,−1} = −2𝒥`; the maps of the proof; `φ` preserves the disc and the position relative to the unit circle | classes_representatives, classes_maps, disc_identity
-
-## Part III: the Hardy space H² (Section 10)
-sec:hardy |  | `(MN)† = N†M†`, `(N†)† = N`, `det N† = det N` | dag_mul, dag_dag, det_dag, dag_smul
-prop:adjoint |  | proof: `Λ_{N†} k_w = k_{γ_N(w)}/(c w̄ + d)` | adjoint_kernel
-cor:norm |  | `tr(NN†)` and `det(NN†) = (det N)²`; the matrix `R` of the proof | tr_NNdag, det_NNdag, R_matrix
-thm:hardy-sg | (ii) | `Q_{X†}(±1) = Q_X(±1)` | Q_dag_pm1
-thm:hardy-sg | (iii) | `X† = X` and `X† = −X` | dag_eq_self_iff, dag_eq_neg_iff
-prop:hardy-I |  | after the proposition: maps that fix `1` have `tr(NN†) = 2 det N`; `λ(t)` for the five classical operators; `M_𝒞(t)† = M_𝒜(t)` and `M(t)† = M(1−t)` | fixes_one, classical_lambda, classical_dag
-eq:inward |  | the matrices `X` of the classical semigroups satisfy the condition | classical_X, classical_inward
-cor:exact-norms |  | proof: the reduction of `−1` to `1`; `SS† = (1 − w₀²)I`; `det M(t)` in (i)–(iii); the eigenfunctions of `ℛ_u` and the value `2/(1 + √λ₁)`; the test functions for `𝒥` | det_smul, R_reflect, fixes_neg_one, exact_S, exact_S_cases, exact_dets, exact_Ru_eigen, exact_Ru_value, exact_J_test, exact_J_homogeneous

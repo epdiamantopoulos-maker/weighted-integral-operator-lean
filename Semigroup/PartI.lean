@@ -9,8 +9,8 @@ import Semigroup.Common
 
 Each declaration names, in its docstring, the place in the paper whose computation it
 checks, by number and by LaTeX label; `scripts/sync_numbers.py` keeps the numbers in step
-with the compiled paper. Analytic steps (integrals, limits, boundedness on `H²`, matrix
-exponentials) are *not* formalized; only the algebraic identities on which they rest.
+with the compiled paper. Analytic steps (integrals, limits, matrix exponentials) are *not*
+formalized; only the algebraic identities on which they rest.
 -/
 
 namespace Semigroup.PartI

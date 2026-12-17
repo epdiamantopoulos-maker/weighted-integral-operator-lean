@@ -578,7 +578,7 @@ theorem classes_maps (a r w : K) (ha : 1 - a ^ 2 ≠ 0) (hr : r ^ 2 - 1 ≠ 0) :
   · simp [den]
   · simp only [num]; intro h; apply hr; linear_combination h
 
-/-- Proof of Corollary 9.15 (`cor:covariance-classes`) and of Corollary 10.5 (`cor:exact-norms`):
+/-- Proof of Corollary 9.15 (`cor:covariance-classes`):
 for `w = x + iy` and real `w₀`, `|w-w₀|² - |1-w₀w|² = (1-w₀²)(|w|²-1)`. So, for `-1 < w₀ < 1`, the
 map `φ(w) = ±(w-w₀)/(1-w₀w)` maps the disc, the circle and the exterior onto themselves; on the
 real line it preserves `(-1,1)`, `{-1,1}` and `ℝ̂ \ [-1,1]`. -/

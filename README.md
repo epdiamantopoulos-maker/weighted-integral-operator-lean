@@ -1,4 +1,4 @@
-# Lean companion to *Semigroup reparametrizations and Hardy space norms of a class of weighted integral operators*
+# Lean companion to *Semigroup reparametrizations of a class of weighted integral operators*
 
 [![Lean CI](https://github.com/epdiamantopoulos-maker/weighted-integral-operator-lean/actions/workflows/ci.yml/badge.svg)](https://github.com/epdiamantopoulos-maker/weighted-integral-operator-lean/actions/workflows/ci.yml)
 [![DOI](https://zenodo.org/badge/github/1500788682.svg)](https://doi.org/10.5281/zenodo.25334784)
@@ -11,8 +11,8 @@ of the paper; the table below lists where.
 
 The algebra: matrix identities, the composition rules of Möbius maps and of the operators
 `Λ_N f = f∘γ_N/(cz+d)`, the change-of-variable identities, the table of classical operators,
-the case computations of the classification, the projections and Möbius covariance of the
-family `𝒪_{a,r₂}`, and the matrix computations behind the results on `H²`.
+the case computations of the classification, and the projections and Möbius covariance of the
+family `𝒪_{a,r₂}`.
 
 All identities are proved over an arbitrary field `K` (the paper uses real matrices and a
 complex variable `z`, a special case); a few use `CharZero K` (division by 2) and one uses an
@@ -21,8 +21,7 @@ nonvanishing of the denominators as hypotheses. Where a step involves `exp`, `se
 derivative, the algebra is checked after naming these quantities (for instance `y = e^r`, or
 `u'` with the relation it satisfies) and stating their relations as hypotheses.
 
-**Not** formalized: integrals, limits, derivatives, matrix exponentials, the Hardy space `H²`
-(boundedness, adjoints and norms of operators, strong continuity), and the geometric
+**Not** formalized: integrals, limits, derivatives, matrix exponentials, and the geometric
 arguments (for instance, that a map sends the disc into itself).
 
 ## Building
@@ -43,11 +42,9 @@ every push (`.github/workflows/ci.yml`).
 ## Files
 
 - `Semigroup/Common.lean`: 2×2 matrices by their entries, `γ_N(z) = (az+b)/(cz+d)`, the
-  operators `Λ_N`, the polynomial `Q_N`, `N† = [[a,-c],[-b,d]]`, and the projections `E_p` of a
-  pair `(p, q)`.
+  operators `Λ_N`, the polynomial `Q_N`, and the projections `E_p` of a pair `(p, q)`.
 - `Semigroup/PartI.lean`: Part I, Sections 2–5.
 - `Semigroup/PartII.lean`: Part II, Sections 6–9.
-- `Semigroup/PartIII.lean`: Part III, Section 10.
 - `scripts/`: `sync_numbers.py` and `paper_map.txt` (the table below), `check_axioms.py`.
 - `CITATION.cff`: citation metadata, used by GitHub ("Cite this repository") and by Zenodo.
 
@@ -98,19 +95,6 @@ every push (`.github/workflows/ci.yml`).
 | Lemma 9.14 | proof: `E′_{a′} S = S E_a` and `E′_{r′} S = S E_{r₂}`, for finite points and for `∞`; the operator identity | `Eproj_eq`, `Eproj_smul`, `det2_mulVec`, `Eproj_conj`, `add_smul_mul`, `covariance_matrix`, `covariance_Lambda`, `mulVec_vec`, `mob_sub`, `covariance_finite`, `covariance_to_inf` |
 | Corollary 9.15 | `Ô_{0,1} = 𝒞`, `Ô_{1,∞} = 𝒜`, `Ô_{1,−1} = −2𝒥`; the maps of the proof; `φ` preserves the disc and the position relative to the unit circle | `classes_representatives`, `classes_maps`, `disc_identity` |
 
-### Part III: the Hardy space H² (Section 10)
-
-| Paper | What is checked | Lean |
-|---|---|---|
-| Section 10 | `(MN)† = N†M†`, `(N†)† = N`, `det N† = det N` | `dag_mul`, `dag_dag`, `det_dag`, `dag_smul` |
-| Proposition 10.1 | proof: `Λ_{N†} k_w = k_{γ_N(w)}/(c w̄ + d)` | `adjoint_kernel` |
-| Corollary 10.2 | `tr(NN†)` and `det(NN†) = (det N)²`; the matrix `R` of the proof | `tr_NNdag`, `det_NNdag`, `R_matrix` |
-| Theorem 10.3(ii) | `Q_{X†}(±1) = Q_X(±1)` | `Q_dag_pm1` |
-| Theorem 10.3(iii) | `X† = X` and `X† = −X` | `dag_eq_self_iff`, `dag_eq_neg_iff` |
-| Proposition 10.4 | after the proposition: maps that fix `1` have `tr(NN†) = 2 det N`; `λ(t)` for the five classical operators; `M_𝒞(t)† = M_𝒜(t)` and `M(t)† = M(1−t)` | `fixes_one`, `classical_lambda`, `classical_dag` |
-| Eq. (26) | the matrices `X` of the classical semigroups satisfy the condition | `classical_X`, `classical_inward` |
-| Corollary 10.5 | proof: the reduction of `−1` to `1`; `SS† = (1 − w₀²)I`; `det M(t)` in (i)–(iii); the eigenfunctions of `ℛ_u` and the value `2/(1 + √λ₁)`; the test functions for `𝒥` | `det_smul`, `R_reflect`, `fixes_neg_one`, `exact_S`, `exact_S_cases`, `exact_dets`, `exact_Ru_eigen`, `exact_Ru_value`, `exact_J_test`, `exact_J_homogeneous` |
-
 ### Numbered results with no Lean counterpart
 
 These are analytic or geometric statements (integral formulas, convergence,
@@ -143,10 +127,11 @@ updates the numbers in the docstrings and regenerates the table above from
 ## Citation and license
 
 Please cite the article; to cite the code itself, use `CITATION.cff`. Each release is archived
-at Zenodo with its own DOI: version 1.0.0 is
-[10.5281/zenodo.25334785](https://doi.org/10.5281/zenodo.25334785), and
+at Zenodo with its own DOI, and
 [10.5281/zenodo.25334784](https://doi.org/10.5281/zenodo.25334784) always resolves to the latest
-version.
+version. Version 1.0.0 ([10.5281/zenodo.25334785](https://doi.org/10.5281/zenodo.25334785))
+accompanied an earlier version of the article, which also contained the results on the Hardy
+space `H²` (Part III, `Semigroup/PartIII.lean`).
 
 Copyright 2026 Epameinondas A. Diamantopoulos. Released under the Apache License 2.0 (see
 `LICENSE`), the license of Lean and Mathlib.
