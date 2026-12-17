@@ -8,6 +8,14 @@ authors:
     affiliation: "Department of Electrical and Computer Engineering, Democritus University of Thrace"
     orcid: "https://orcid.org/0000-0002-1101-7452"
 version: 1.0.0
+doi: 10.5281/zenodo.25334784
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25334784
+    description: "All versions (concept DOI)"
+  - type: doi
+    value: 10.5281/zenodo.25334785
+    description: "Version 1.0.0"
 date-released: "2026-12-17"
 license: Apache-2.0
 repository-code: "https://github.com/epdiamantopoulos-maker/weighted-integral-operator-lean"

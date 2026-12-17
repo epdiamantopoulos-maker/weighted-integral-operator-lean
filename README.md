@@ -1,6 +1,7 @@
 # Lean companion to *Semigroup reparametrizations and Hardy space norms of a class of weighted integral operators*
 
 [![Lean CI](https://github.com/epdiamantopoulos-maker/weighted-integral-operator-lean/actions/workflows/ci.yml/badge.svg)](https://github.com/epdiamantopoulos-maker/weighted-integral-operator-lean/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/github/1500788682.svg)](https://doi.org/10.5281/zenodo.25334784)
 
 Machine-checked algebra for the article by E. A. Diamantopoulos (Department of Electrical and
 Computer Engineering, Democritus University of Thrace). Each Lean theorem checks a computation
@@ -143,7 +144,10 @@ updates the numbers in the docstrings and regenerates the table above from
 ## Citation and license
 
 Please cite the article; to cite the code itself, use `CITATION.cff`. Each release is archived
-at Zenodo with its own DOI.
+at Zenodo with its own DOI: version 1.0.0 is
+[10.5281/zenodo.25334785](https://doi.org/10.5281/zenodo.25334785), and
+[10.5281/zenodo.25334784](https://doi.org/10.5281/zenodo.25334784) always resolves to the latest
+version.
 
 Copyright 2026 Epameinondas A. Diamantopoulos. Released under the Apache License 2.0 (see
 `LICENSE`), the license of Lean and Mathlib.
