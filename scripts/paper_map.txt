@@ -18,7 +18,7 @@ eq:D |  | `D_t = K((1−t)v + tu, z)`; then `D_t K(γ_t, z) = K_u K_v` (conditio
 lem:average-derivation |  | proof: the only zero of `K(·, z)` is `γ_∞(z)` | Ker_zero
 eq:ratio |  | `γ_t − u = tK_u(v − u)/D_t` and `v − γ_t = (1−t)K_v(v − u)/D_t` | gamma_sub_u, v_sub_gamma
 tab:examples |  | the five classical operators: `N_t` and `D_t` are the rows of `M(t)`; the values of `τ` | table_C, table_A, table_J, table_H0, table_H, table_tau
-thm:reparam |  | proof: `Q_{M(t)} = δQ`; Cayley–Hamilton; `e^{rṀ} = α M(τ + β/α)`; `det M(t)` | Q_normalized, cayley_hamilton, exp_as_M, det_normalized
+thm:reparam |  | proof: `Q_{M(t)} = δQ`; Cayley–Hamilton; `e^{rṀ} = ν M(τ + ξ/ν)`; `det M(t)` | Q_normalized, cayley_hamilton, exp_as_M, det_normalized
 cor:hilbert |  | no matrix `M_ℋ(τ)` is a multiple of `I` | hilbert_no_identity
 eq:M-ode |  | the matrix equation in the proof of {prop:extent} | M_ode
 prop:extent |  | the example after the proposition | example_dilation

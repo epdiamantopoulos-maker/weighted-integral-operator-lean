@@ -282,9 +282,9 @@ theorem Q_normalized (z : K) : Q (one + δ • X) z = δ * Q X z := by
 theorem cayley_hamilton : X * X = tr X • X + (-det X) • (one : M2 K) := by
   ext <;> simp [tr, det] <;> ring
 
-/-- `e^{rṀ} = α I + β Ṁ` is the multiple `α M(τ + β/α)` of `M`. -/
-theorem exp_as_M (α β : K) (hα : α ≠ 0) :
-    α • (one : M2 K) + β • X = α • (one + (β / α) • X) := by
+/-- `e^{rṀ} = ν I + ξ Ṁ` is the multiple `ν M(τ + ξ/ν)` of `M`. -/
+theorem exp_as_M (ν ξ : K) (hν : ν ≠ 0) :
+    ν • (one : M2 K) + ξ • X = ν • (one + (ξ / ν) • X) := by
   ext <;> simp <;> field_simp
 
 /-- `det M(t) = 1 + δ tr Ṁ + δ² det Ṁ`. -/

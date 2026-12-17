@@ -69,7 +69,7 @@ every push (`.github/workflows/ci.yml`).
 | Lemma 3.1 | proof: the only zero of `K(·, z)` is `γ_∞(z)` | `Ker_zero` |
 | Eq. (11) | `γ_t − u = tK_u(v − u)/D_t` and `v − γ_t = (1−t)K_v(v − u)/D_t` | `gamma_sub_u`, `v_sub_gamma` |
 | Table 1 | the five classical operators: `N_t` and `D_t` are the rows of `M(t)`; the values of `τ` | `table_C`, `table_A`, `table_J`, `table_H0`, `table_H`, `table_tau` |
-| Theorem 4.2 | proof: `Q_{M(t)} = δQ`; Cayley–Hamilton; `e^{rṀ} = α M(τ + β/α)`; `det M(t)` | `Q_normalized`, `cayley_hamilton`, `exp_as_M`, `det_normalized` |
+| Theorem 4.2 | proof: `Q_{M(t)} = δQ`; Cayley–Hamilton; `e^{rṀ} = ν M(τ + ξ/ν)`; `det M(t)` | `Q_normalized`, `cayley_hamilton`, `exp_as_M`, `det_normalized` |
 | Corollary 4.3 | no matrix `M_ℋ(τ)` is a multiple of `I` | `hilbert_no_identity` |
 | Eq. (17) | the matrix equation in the proof of Proposition 4.4 | `M_ode` |
 | Proposition 4.4 | the example after the proposition | `example_dilation` |
