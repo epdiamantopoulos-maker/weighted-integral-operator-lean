@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below, together with the article it accompanies."
 type: software
-title: "Lean companion to \"Semigroup reparametrizations of a class of weighted integral operators\""
+title: "Lean companion to \"Semigroup reparametrizations and Hardy space norms of a class of weighted integral operators\""
 authors:
   - family-names: Diamantopoulos
     given-names: "Epameinondas A."
@@ -19,5 +19,5 @@ keywords:
   - Möbius maps
 abstract: >-
   Machine-checked algebra, in Lean 4 with Mathlib, for the article
-  "Semigroup reparametrizations of a class of weighted integral operators"
+  "Semigroup reparametrizations and Hardy space norms of a class of weighted integral operators"
   by E. A. Diamantopoulos.

@@ -1,4 +1,4 @@
-# Lean companion to *Semigroup reparametrizations of a class of weighted integral operators*
+# Lean companion to *Semigroup reparametrizations and Hardy space norms of a class of weighted integral operators*
 
 [![Lean CI](https://github.com/epdiamantopoulos-maker/weighted-integral-operator-lean/actions/workflows/ci.yml/badge.svg)](https://github.com/epdiamantopoulos-maker/weighted-integral-operator-lean/actions/workflows/ci.yml)
 
