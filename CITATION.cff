@@ -6,6 +6,7 @@ authors:
   - family-names: Diamantopoulos
     given-names: "Epameinondas A."
     affiliation: "Department of Electrical and Computer Engineering, Democritus University of Thrace"
+    orcid: "https://orcid.org/0000-0002-1101-7452"
 version: 1.0.0
 date-released: "2026-12-17"
 license: Apache-2.0
