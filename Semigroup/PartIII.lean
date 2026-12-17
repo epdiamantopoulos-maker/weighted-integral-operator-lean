@@ -153,8 +153,8 @@ multiplied by `κ` and `g` is divided by `κ` (proof of Corollary 10.5 (`cor:exa
 theorem det_smul (k : K) (N : M2 K) : det (k • N) = k ^ 2 * det N := by
   simp [det]; ring
 
-/-- Proof of Corollary 10.5 (`cor:exact-norms`): with `R = [[1,0],[0,-1]]`,
-`γ_{RNR}(z) = -γ_N(-z)` and `(RNR)(RNR)† = R(NN†)R`; so the point `-1` reduces to the point `1`. -/
+/-- Proof of Corollary 10.5 (`cor:exact-norms`): with `Π = [[1,0],[0,-1]]`,
+`γ_{ΠNΠ}(z) = -γ_N(-z)` and `(ΠNΠ)(ΠNΠ)† = Π(NN†)Π`; so the point `-1` reduces to the point `1`. -/
 theorem R_reflect (N : M2 K) (z : K) :
     mob ((⟨1, 0, 0, -1⟩ : M2 K) * N * ⟨1, 0, 0, -1⟩) z = -mob N (-z) ∧
     ((⟨1, 0, 0, -1⟩ : M2 K) * N * ⟨1, 0, 0, -1⟩) * dag ((⟨1, 0, 0, -1⟩ : M2 K) * N * ⟨1, 0, 0, -1⟩) =
