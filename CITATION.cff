@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below, together with the article it accompanies."
+type: software
+title: "Lean companion to \"Semigroup reparametrizations of a class of weighted integral operators\""
+authors:
+  - family-names: Diamantopoulos
+    given-names: "Epameinondas A."
+    affiliation: "Department of Electrical and Computer Engineering, Democritus University of Thrace"
+version: 1.0.0
+date-released: "2026-12-17"
+license: Apache-2.0
+repository-code: "https://github.com/epdiamantopoulos-maker/weighted-integral-operator-lean"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - weighted composition operators
+  - Möbius maps
+abstract: >-
+  Machine-checked algebra, in Lean 4 with Mathlib, for the article
+  "Semigroup reparametrizations of a class of weighted integral operators"
+  by E. A. Diamantopoulos.

@@ -1,0 +1,16 @@
+name: Lean CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # installs Lean, downloads the precompiled Mathlib and runs `lake build`
+      - uses: leanprover/lean-action@v1
+      - name: Check the axioms of every theorem
+        run: python3 scripts/check_axioms.py

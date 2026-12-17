@@ -1,0 +1,56 @@
+# Map from the paper to the Lean declarations, used by sync_numbers.py to build the
+# table of README.md. One row per line:
+#     label | item | what is checked | Lean declarations (comma-separated)
+# `label` is a LaTeX label of the paper; its number is read from the .aux file.
+# `item` is appended to the number, e.g. (ii) or ", case (I)".
+# In the third column, {label} is replaced by the reference with its current number.
+# Lines starting with "## " start a new part of the table.
+
+## Part I: the maps and the operators as a semigroup (Sections 2–5)
+sec:identity |  | `γ_{MN} = γ_M ∘ γ_N`; the denominators multiply | mob_mul, den_mul
+eq:mobius-fixed |  | `γ_N(z) = z − Q_N(z)/(cz+d)` | mob_eq_sub_Q
+sec:identity |  | zeros of `Q_N` and eigenvectors of `N`; `Q_N` at `∞`; `Q_N` is linear in `N`; `Q_N ≡ 0` exactly when `N` is a multiple of `I` | Q_eq, eigvec_iff, Q_at_infty, Q_add, Q_smul, Q_one, Q_zero_iff
+sec:identity |  | `Λ_{κN} = κ⁻¹ Λ_N` | Λ_smul
+lem:Lambda | (i) | `Λ_N(Λ_M f) = Λ_{MN} f` | Λ_comp
+lem:Lambda | (ii) | the derivative `−Q_X f′ − (x₂₁z + x₂₂) f`, as a first-order identity | first_order, one_add_smul
+eq:detP |  | `det P = (v − u) D₀ D₁`; `γ_0 = u` and `γ_1 = v` | det_P, P_endpoints, frac_lin
+eq:D |  | `D_t = K((1−t)v + tu, z)`; then `D_t K(γ_t, z) = K_u K_v` (condition (C3)) and `det P = (v − u) K_u K_v` | Dt_eq_Ker, Dt_mul_Ker, det_P_kernel
+lem:average-derivation |  | proof: the only zero of `K(·, z)` is `γ_∞(z)` | Ker_zero
+eq:ratio |  | `γ_t − u = tK_u(v − u)/D_t` and `v − γ_t = (1−t)K_v(v − u)/D_t` | gamma_sub_u, v_sub_gamma
+tab:examples |  | the five classical operators: `N_t` and `D_t` are the rows of `M(t)`; the values of `τ` | table_C, table_A, table_J, table_H0, table_H, table_tau
+thm:reparam |  | proof: `Q_{M(t)} = δQ`; Cayley–Hamilton; `e^{rṀ} = α M(τ + β/α)`; `det M(t)` | Q_normalized, cayley_hamilton, exp_as_M, det_normalized
+cor:hilbert |  | no matrix `M_ℋ(τ)` is a multiple of `I` | hilbert_no_identity
+eq:M-ode |  | the matrix equation in the proof of {prop:extent} | M_ode
+prop:extent |  | the example after the proposition | example_dilation
+sec:orbits |  | the projections `E_p` and `E_q`; products of `λ_pE_p + λ_qE_q` ({eq:spectral}) | Ep_add_Eq, Ep_mul_Eq, Ep_idem, Ep_vectors, spectral_mul
+N1 |  | normal form for two fixed points, also with `q = ∞` | N1, N1_infty
+N2 |  | normal form for a double fixed point | N2
+lem:orbit-structure |  | the eigenvalues of `M(t) = I + δṀ` | eig_normalized
+thm:lift |  | the example after the theorem (a nonconstant common factor) | example_g
+
+## Part II: the operators of semigroup type (Sections 6–9)
+thm:configurations |  | the cases (I)–(III) and the functions `m` and `c`; `D̂_t` ({eq:Dhat}) | caseI, caseII_two, caseII_one, caseIII, m_values
+lem:kernel-equations |  | the ratio `(γ_t − u)/(v − γ_t)`; {eq:kernel-interp} at the endpoints ({eq:kernel-equations}); `D_t = g D̂_t` | ratio_hat, interp_endpoints, D_N_factor
+thm:main-classification | , case (I) | the kernel ({eq:branch1-solution}), `A(ζ)`, `τ`; the zero of `A` lies between `p` and `q` | classI_kernel, classI_A, classI_tau, classI_zero_between
+thm:main-classification | , case (II) | `d = 1` and `K = g(ζ − q)`; a single fixed point is impossible | classII, classII_d, classII_one
+thm:main-classification | , case (III) | `d = 1` and `K ≡ g` | classIII
+thm:unified |  | proof: `Φ_rΦ_s = Φ_{r+s}`, `det Φ_r = 1`, the weight of `Λ_{Φ_r}`; the matrices `M̂(t)` | Φ_mul, det_Φ, den_Φ, Mhat_I, Mhat_II, Mhat_III
+prop:branch1-wellposed |  | the kernel of `𝒫_b`, `𝒫_0 = −H₀`, and `τ` | Pb_kernel
+thm:branch1-family |  | proof: `K_u`, `K_v`, the eigenvalues, `M_b(t)`, `E_{±1}`, the change of parameter | Pb_KuKv, Pb_matrix, Pb_reparam
+prop:branch1-nonresolvent |  | `𝒫_b` is not a resolvent | Pb_nonresolvent, Pb_coeff
+thm:canonical-family |  | {eq:O-matrix} and the generator | O_matrix, O_generator
+cor:specializations |  | the generators and the differential equations of `𝒞` and `𝒥` | O_classical, O_odes
+thm:branch3 |  | the maps `γ_t(z) = p + a₁(t)(z − p)`, their matrices and determinants | Ru_maps
+prop:branch3-factorization |  | `ℛ_u` is a resolvent only if `λ₁ = 0` | Ru_resolvent, Ru_resolvent', Ru_values
+lem:covariance |  | proof: `E′_{a′} S = S E_a` and `E′_{r′} S = S E_{r₂}`, for finite points and for `∞`; the operator identity | Eproj_eq, Eproj_smul, det2_mulVec, Eproj_conj, add_smul_mul, covariance_matrix, covariance_Lambda, mulVec_vec, mob_sub, covariance_finite, covariance_to_inf
+cor:covariance-classes |  | `Ô_{0,1} = 𝒞`, `Ô_{1,∞} = 𝒜`, `Ô_{1,−1} = −2𝒥`; the maps of the proof; `φ` preserves the disc and the position relative to the unit circle | classes_representatives, classes_maps, disc_identity
+
+## Part III: the Hardy space H² (Section 10)
+sec:hardy |  | `(MN)† = N†M†`, `(N†)† = N`, `det N† = det N` | dag_mul, dag_dag, det_dag, dag_smul
+prop:adjoint |  | proof: `Λ_{N†} k_w = k_{γ_N(w)}/(c w̄ + d)` | adjoint_kernel
+cor:norm |  | `tr(NN†)` and `det(NN†) = (det N)²`; the matrix `R` of the proof | tr_NNdag, det_NNdag, R_matrix
+thm:hardy-sg | (ii) | `Q_{X†}(±1) = Q_X(±1)` | Q_dag_pm1
+thm:hardy-sg | (iii) | `X† = X` and `X† = −X` | dag_eq_self_iff, dag_eq_neg_iff
+prop:hardy-I |  | after the proposition: maps that fix `1` have `tr(NN†) = 2 det N`; `λ(t)` for the five classical operators; `M_𝒞(t)† = M_𝒜(t)` and `M(t)† = M(1−t)` | fixes_one, classical_lambda, classical_dag
+eq:inward |  | the matrices `X` of the classical semigroups satisfy the condition | classical_X, classical_inward
+cor:exact-norms |  | proof: the reduction of `−1` to `1`; `SS† = (1 − w₀²)I`; `det M(t)` in (i)–(iii); the eigenfunctions of `ℛ_u` and the value `2/(1 + √λ₁)`; the test functions for `𝒥` | det_smul, R_reflect, fixes_neg_one, exact_S, exact_S_cases, exact_dets, exact_Ru_eigen, exact_Ru_value, exact_J_test, exact_J_homogeneous
