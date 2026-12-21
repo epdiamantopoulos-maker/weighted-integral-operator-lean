@@ -28,7 +28,22 @@ keywords:
   - formal verification
   - weighted composition operators
   - Möbius maps
+references:
+  - type: article
+    title: "Semigroup reparametrizations of a class of weighted integral operators"
+    authors:
+      - family-names: Diamantopoulos
+        given-names: "Epameinondas A."
+        orcid: "https://orcid.org/0000-0002-1101-7452"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2612.29689"
+        description: "arXiv preprint [math.FA]"
+      - type: doi
+        value: 10.48550/arXiv.2612.29689
+    url: "https://arxiv.org/abs/2612.29689"
 abstract: >-
   Machine-checked algebra, in Lean 4 with Mathlib, for the article
   "Semigroup reparametrizations of a class of weighted integral operators"
-  by E. A. Diamantopoulos.
+  by E. A. Diamantopoulos (arXiv:2612.29689).

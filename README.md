@@ -4,7 +4,8 @@
 [![DOI](https://zenodo.org/badge/github/1500788682.svg)](https://doi.org/10.5281/zenodo.25334784)
 
 Machine-checked algebra for the article by E. A. Diamantopoulos (Department of Electrical and
-Computer Engineering, Democritus University of Thrace). Each Lean theorem checks a computation
+Computer Engineering, Democritus University of Thrace), preprint
+[arXiv:2612.29689](https://arxiv.org/abs/2612.29689). Each Lean theorem checks a computation
 of the paper; the table below lists where.
 
 ## What is checked
@@ -126,7 +127,9 @@ updates the numbers in the docstrings and regenerates the table above from
 
 ## Citation and license
 
-Please cite the article; to cite the code itself, use `CITATION.cff`. Each release is archived
+Please cite the article, [arXiv:2612.29689](https://arxiv.org/abs/2612.29689)
+(doi:[10.48550/arXiv.2612.29689](https://doi.org/10.48550/arXiv.2612.29689)); to cite the code
+itself, use `CITATION.cff`. Each release is archived
 at Zenodo with its own DOI, and
 [10.5281/zenodo.25334784](https://doi.org/10.5281/zenodo.25334784) always resolves to the latest
 version. Version 1.1.0, which accompanies the article, is
